@@ -318,9 +318,9 @@ img{max-width:100%;height:auto;}
 
         <div class="flex items-center gap-2 sm:gap-3">
           <!-- Live Engine Status Pill -->
-          <div id="engine-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200">
-            <span id="engine-status-dot" class="w-2 h-2 rounded-full bg-emerald-600"></span>
-            <span id="engine-status-text">Local Engine Ready</span>
+          <div id="engine-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200">
+            <span id="engine-status-dot" class="w-2 h-2 rounded-full" style="background-color:#f59e0b;"></span>
+            <span id="engine-status-text">Loading Python Wasm...</span>
           </div>
 
           <button id="btn-lang-toggle" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
@@ -350,13 +350,13 @@ img{max-width:100%;height:auto;}
         <div class="space-y-1.5">
           <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-2.5 py-0.5">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-            <span data-i18n="hero_badge">100% Local Execution · Zero LLM Calls · Deterministic Pre-Submission Screening</span>
+            <span data-i18n="hero_badge">100% Browser-Local Execution · Zero LLM Calls · Static Pre-Submission Screening</span>
           </div>
           <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900" data-i18n="hero_title">
             Drop Manuscript, Source Data (.xlsx) &amp; Code — Get Native Verification Reports
           </h1>
           <p class="text-sm text-slate-600 max-w-3xl leading-relaxed" data-i18n="hero_desc">
-            Runs the full SciAudit v1.2.0 deterministic AST &amp; OpenXML engine locally inside your browser tab via WebAssembly (Python 3.12 + NumPy). Unpublished manuscripts, clinical spreadsheets, and scripts never leave your device.
+            Runs the full SciAudit v1.2.0 static AST &amp; OpenXML engine locally inside your browser tab via WebAssembly (Python 3.12 + NumPy). Unpublished manuscripts, clinical spreadsheets, and scripts never leave your device.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0 text-xs text-slate-600">
@@ -426,8 +426,8 @@ img{max-width:100%;height:auto;}
         <div>
           <label for="opt-mode" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lbl_mode">Screening Strictness Mode</label>
           <select id="opt-mode" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600">
-            <option value="standard" data-i18n="opt_mode_standard">Standard (P0 Deterministic + P1/P2 Methodological)</option>
-            <option value="fast-gate" data-i18n="opt_mode_fast">Editorial Fast-Gate (Deterministic P0 Blockers Only)</option>
+            <option value="standard" data-i18n="opt_mode_standard">Standard (P0 High-Priority + P1/P2 Methodological)</option>
+            <option value="fast-gate" data-i18n="opt_mode_fast">Fast Triage (P0 High-Priority Alerts Only)</option>
             <option value="full" data-i18n="opt_mode_full">Full (Include Unreferenced Helper Functions)</option>
           </select>
         </div>
@@ -604,9 +604,9 @@ img{max-width:100%;height:auto;}
       const I18N = {
         en: {
           nav_portal: "196-Article Register",
-          hero_badge: "100% Local Execution · Zero LLM Calls · Deterministic Pre-Submission Screening",
+          hero_badge: "100% Browser-Local Execution · Zero LLM Calls · Static Pre-Submission Screening",
           hero_title: "Drop Manuscript, Source Data (.xlsx) & Code — Get Native Verification Reports",
-          hero_desc: "Runs the full SciAudit v1.2.0 deterministic AST & OpenXML engine locally inside your browser tab via WebAssembly (Python 3.12 + NumPy). Unpublished manuscripts, clinical spreadsheets, and scripts never leave your device.",
+          hero_desc: "Runs the full SciAudit v1.2.0 static AST & OpenXML engine locally inside your browser tab via WebAssembly (Python 3.12 + NumPy). Unpublished manuscripts, clinical spreadsheets, and scripts never leave your device.",
           dismiss: "Dismiss",
           drop_headline: "Drag & drop multiple files, a submission folder, or a .zip / .tar.gz bundle here",
           drop_sub: "Drop your manuscript (.pdf/.docx/.xml), Source Data workbooks (.xlsx/.csv), and analysis scripts together to enable automatic Methods-to-Code & Table-to-Source-Data cross-checking.",
@@ -618,8 +618,8 @@ img{max-width:100%;height:auto;}
           lbl_mode: "Screening Strictness Mode",
           lbl_profile: "Discipline Profile",
           lbl_report_lang: "Compiled Native Report Language",
-          opt_mode_standard: "Standard (P0 Deterministic + P1/P2 Methodological)",
-          opt_mode_fast: "Editorial Fast-Gate (Deterministic P0 Blockers Only)",
+          opt_mode_standard: "Standard (P0 High-Priority + P1/P2 Methodological)",
+          opt_mode_fast: "Fast Triage (P0 High-Priority Alerts Only)",
           opt_mode_full: "Full (Include Unreferenced Helper Functions)",
           opt_prof_auto: "Auto-Detect Discipline (~0.05s DNA Profiler)",
           opt_prof_clinical: "Clinical & Epidemiology (clinical)",
@@ -636,7 +636,7 @@ img{max-width:100%;height:auto;}
           btn_clear: "Clear All",
           btn_run: "Verify & Compile Native Reports",
           kpi_files: "Files Scanned",
-          kpi_p0: "P0 Blockers",
+          kpi_p0: "P0 Alerts",
           kpi_runtime: "Runtime",
           dl_heading: "3-Way Round-Trip Verified Native Reports (Generated Locally in Browser)",
           btn_print_pdf: "Print / Save Browser Vector PDF",
@@ -655,9 +655,9 @@ img{max-width:100%;height:auto;}
         },
         zh: {
           nav_portal: "196 篇旗舰核验库",
-          hero_badge: "100% 本地离线执行 · 零大模型调用 · 确定性投稿前自检与编辑部初筛",
+          hero_badge: "100% 浏览器本地执行 · 零大模型调用 · 投稿前静态自检与初筛",
           hero_title: "直接拖入论文正文、Excel 源数据表与代码 — 即刻直出原生核验报告",
-          hero_desc: "通过 WebAssembly（Python 3.12 + NumPy）在您的浏览器本地标签页内直接运行完整 SciAudit v1.2.0 确定性 AST 与 OpenXML 核验引擎。未发表手稿、临床源数据表与分析脚本全程不离开您的本地设备。",
+          hero_desc: "通过 WebAssembly（Python 3.12 + NumPy）在您的浏览器本地标签页内直接运行完整 SciAudit v1.2.0 静态 AST 与 OpenXML 核验引擎。未发表手稿、临床源数据表与分析脚本全程不离开您的本地设备。",
           dismiss: "关闭",
           drop_headline: "将多个独立文件、整个投稿文件夹或 .zip / .tar.gz 压缩包直接拖入此处",
           drop_sub: "同时拖入论文正文（.pdf/.docx/.xml）、源数据工作簿（.xlsx/.csv）与代码脚本，即可自动开启「方法学声明-代码逻辑」与「正文表-源数据表」跨模态核对。",
@@ -669,8 +669,8 @@ img{max-width:100%;height:auto;}
           lbl_mode: "核验严格度模式",
           lbl_profile: "学科规则集",
           lbl_report_lang: "原生报告输出语种",
-          opt_mode_standard: "标准模式（P0 确定性阻断 + P1/P2 方法学提示）",
-          opt_mode_fast: "编辑部快筛门禁（仅输出 P0 确定性阻断项）",
+          opt_mode_standard: "标准模式（P0 高优先级告警 + P1/P2 方法学提示）",
+          opt_mode_fast: "快速初筛模式（仅输出 P0 高优先级告警）",
           opt_mode_full: "完整扫描（包含未调用的辅助函数）",
           opt_prof_auto: "自动识别学科（约 0.05 秒特征剖析）",
           opt_prof_clinical: "临床医学与流行病学（clinical）",
@@ -687,7 +687,7 @@ img{max-width:100%;height:auto;}
           btn_clear: "清空队列",
           btn_run: "开始核验并生成原生报告",
           kpi_files: "已扫文件数",
-          kpi_p0: "P0 阻断项",
+          kpi_p0: "P0 级告警",
           kpi_runtime: "本地耗时",
           dl_heading: "经三向往返自校验的原生核验报告（全部于浏览器本地生成）",
           btn_print_pdf: "打印 / 导出浏览器矢量 PDF",
@@ -710,6 +710,8 @@ img{max-width:100%;height:auto;}
         uiLang: "en",
         pyodide: null,
         pyReady: false,
+        pyStatus: "loading", // "loading" | "ready" | "failed"
+        pyInitPromise: null,
         pypdfLoaded: false,
         busy: false,
         stagedFiles: [], // { id, relPath, bytes: Uint8Array, size, sha256 }
@@ -742,6 +744,35 @@ img{max-width:100%;height:auto;}
         $("status-banner").className = "hidden";
       }
 
+      function getWasmUnavailableMessage() {
+        return state.uiLang === "zh"
+          ? "无法加载 Python WebAssembly 运行时（常见于机构防火墙、网络代理策略限制或离线环境阻断了 jsDelivr CDN 访问）。为保证核验完整性，在线版已停用且不提供降级结果。请在允许访问 jsDelivr CDN 的网络环境下刷新页面，或安装本地命令行版（sciaudit CLI / 离线 .whl 安装包）以在完全断网环境下运行。"
+          : "Unable to load the Python WebAssembly runtime (commonly caused by institutional firewalls, proxy restrictions, or offline access blocking jsDelivr CDN). Browser verification is disabled to prevent incomplete checks. Please allow access to jsDelivr CDN and reload, or install the local offline CLI (sciaudit / .whl release package) for air-gapped use.";
+      }
+
+      function renderEngineStatusPill() {
+        const pill = $("engine-status-pill");
+        const dot = $("engine-status-dot");
+        const txt = $("engine-status-text");
+        if (!pill || !dot || !txt) return;
+        if (state.pyStatus === "ready") {
+          pill.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200";
+          dot.className = "w-2 h-2 rounded-full bg-emerald-600";
+          dot.style.backgroundColor = "#059669";
+          txt.textContent = "Python 3.12 Wasm · Local CPU";
+        } else if (state.pyStatus === "failed") {
+          pill.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-rose-50 text-rose-800 border border-rose-200";
+          dot.className = "w-2 h-2 rounded-full";
+          dot.style.backgroundColor = "#e11d48";
+          txt.textContent = state.uiLang === "zh" ? "Wasm 运行时不可用" : "Wasm Runtime Unavailable";
+        } else {
+          pill.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200";
+          dot.className = "w-2 h-2 rounded-full";
+          dot.style.backgroundColor = "#f59e0b";
+          txt.textContent = state.uiLang === "zh" ? "正在加载 Python Wasm..." : "Loading Python Wasm...";
+        }
+      }
+
       function applyUiLang() {
         const dict = I18N[state.uiLang] || I18N.en;
         document.querySelectorAll("[data-i18n]").forEach(function (node) {
@@ -757,6 +788,10 @@ img{max-width:100%;height:auto;}
           }
         });
         $("lang-toggle-label").textContent = state.uiLang === "en" ? "中文" : "EN";
+        renderEngineStatusPill();
+        if (state.pyStatus === "failed") {
+          showBanner(getWasmUnavailableMessage(), "error");
+        }
         if (state.lastResult) {
           renderVerificationResults(false);
         }
@@ -883,36 +918,61 @@ img{max-width:100%;height:auto;}
         await addStagedFiles(items);
       }
 
-      function loadScriptAsync(url) {
+      function loadScriptAsync(url, timeoutMs) {
         return new Promise(function (resolve, reject) {
+          let settled = false;
           const s = document.createElement("script");
           s.src = url;
           s.async = true;
-          s.onload = function () { resolve(true); };
-          s.onerror = function () { reject(new Error("CDN unreachable: " + url)); };
+          const timer = setTimeout(function () {
+            if (settled) return;
+            settled = true;
+            s.remove();
+            reject(new Error("CDN timeout: " + url));
+          }, timeoutMs || 15000);
+          s.onload = function () {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            resolve(true);
+          };
+          s.onerror = function () {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            s.remove();
+            reject(new Error("CDN unreachable: " + url));
+          };
           document.head.appendChild(s);
         });
       }
 
       async function initPyodideEngine() {
-        const pill = $("engine-status-pill");
-        const dot = $("engine-status-dot");
-        const txt = $("engine-status-text");
+        state.pyStatus = "loading";
+        renderEngineStatusPill();
         const mirrors = [
           {
             js: "https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js",
             idx: "https://cdn.jsdelivr.net/pyodide/v0.27.2/full/"
           },
           {
+            js: "https://fastly.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js",
+            idx: "https://fastly.jsdelivr.net/pyodide/v0.27.2/full/"
+          },
+          {
             js: "https://cdn.jsdelivr.net/npm/pyodide@0.27.2/pyodide.js",
             idx: "https://cdn.jsdelivr.net/npm/pyodide@0.27.2/"
+          },
+          {
+            js: "https://fastly.jsdelivr.net/npm/pyodide@0.27.2/pyodide.js",
+            idx: "https://fastly.jsdelivr.net/npm/pyodide@0.27.2/"
           }
         ];
 
         for (let m = 0; m < mirrors.length; m++) {
           try {
             if (typeof window.loadPyodide !== "function") {
-              await loadScriptAsync(mirrors[m].js);
+              await loadScriptAsync(mirrors[m].js, 15000);
             }
             if (typeof window.loadPyodide !== "function") continue;
             const pyodide = await window.loadPyodide({ indexURL: mirrors[m].idx });
@@ -933,19 +993,21 @@ img{max-width:100%;height:auto;}
 
             state.pyodide = pyodide;
             state.pyReady = true;
-            pill.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200";
-            dot.className = "w-2 h-2 rounded-full bg-emerald-600";
-            txt.textContent = "Python 3.12 Wasm · Local CPU";
-            return;
+            state.pyStatus = "ready";
+            renderEngineStatusPill();
+            hideBanner();
+            return true;
           } catch (_err) {
-            // Fall through to next mirror or built-in JS deterministic engine
+            // Try next CDN mirror
           }
         }
 
-        // Built-in pure-JS local fallback remains active when Wasm CDN is blocked by firewall
-        pill.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200";
-        dot.className = "w-2 h-2 rounded-full bg-emerald-600";
-        txt.textContent = "Local JS Engine Ready";
+        // Fail-closed: never issue partial or false PASS results when Python Wasm cannot load
+        state.pyReady = false;
+        state.pyStatus = "failed";
+        renderEngineStatusPill();
+        showBanner(getWasmUnavailableMessage(), "error");
+        return false;
       }
 
       async function ensurePypdfIfNeeded() {
@@ -1587,10 +1649,19 @@ img{max-width:100%;height:auto;}
 
         try {
           if (!state.pyReady) {
-            state.lastResult = await runPureJsFallbackAudit();
-            state.previewLang = $("opt-lang").value === "zh" ? "zh" : "en";
-            renderVerificationResults();
-            return;
+            if (state.pyStatus === "loading" && state.pyInitPromise) {
+              runBtn.textContent = state.uiLang === "zh"
+                ? "正在等待 Python Wasm 运行时就绪..."
+                : "Waiting for Python Wasm runtime...";
+              await state.pyInitPromise;
+            }
+            if (!state.pyReady) {
+              showBanner(getWasmUnavailableMessage(), "error");
+              return;
+            }
+            runBtn.textContent = state.uiLang === "zh"
+              ? "正在本地核验并编译报告..."
+              : "Auditing & Compiling Reports...";
           }
 
           await ensurePypdfIfNeeded();
@@ -1858,7 +1929,7 @@ img{max-width:100%;height:auto;}
           const empty = document.createElement("div");
           empty.className = "rounded-lg border border-emerald-200 bg-emerald-50/70 p-5 text-center text-sm text-emerald-900 font-medium";
           empty.textContent = res.findings.length === 0
-            ? (isZh ? "零异常通过：所有受检工作表、底层公式、统计量与代码数据流均通过确定性核验。" : "Clean Pass (0 Discrepancies): All evaluated worksheets, formulas, statistical intervals, and code paths passed verification.")
+            ? (isZh ? "零异常通过：所有受检工作表、底层公式、统计量与代码数据流均未触发告警。" : "Clean Pass (0 Alerts): All evaluated worksheets, formulas, statistical intervals, and code paths triggered no alerts.")
             : (isZh ? "当前筛选条件下无匹配项。" : "No findings match the current filter.");
           box.appendChild(empty);
           return;
@@ -2153,7 +2224,7 @@ img{max-width:100%;height:auto;}
         window.lucide.createIcons();
       }
       applyUiLang();
-      initPyodideEngine();
+      state.pyInitPromise = initPyodideEngine();
     })();
   </script>
 </body>
